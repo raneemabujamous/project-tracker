@@ -2,9 +2,11 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
 import { DataSource, DataSourceOptions } from 'typeorm';
-import { PlayerModule } from './moduls/player/player.module';
-import { AuthModule } from './moduls/auth/auth.module';
-import { GameModule } from './moduls/game/game.module';
+import { UserModule } from './modules/user/user.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { ProjectModule } from './modules/project/project.module';
+import { OrganizationModule } from './modules/organization/organization.module';
+
 
 @Module({
   imports: [
@@ -16,7 +18,7 @@ import { GameModule } from './moduls/game/game.module';
         port: 5432,
         username: 'postgres',
         password: 'MYDKHDR@2018',
-        database: 'postgres',
+        database: 'project_tracker',
         autoLoadEntities: true,
         synchronize: true,
       }),
@@ -27,9 +29,10 @@ import { GameModule } from './moduls/game/game.module';
         return new DataSource(options).initialize();
       },
     }),
-    PlayerModule,
+    UserModule,
     AuthModule,
-    GameModule
+    ProjectModule,
+    OrganizationModule
   ],
 })
 export class AppModule {}

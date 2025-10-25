@@ -1,4 +1,4 @@
-# mid-circa-backend
+# project_tracker 
 
 
 ## run 
@@ -11,8 +11,8 @@ npm run start:dev
         type: 'postgres',
         host: 'localhost',
         port: 5432,
-        username: 'postgres',
-        password: 'MYDKHDR@2018',
+        username: '***',
+        password: '******',
         database: 'postgres',
         autoLoadEntities: true,
         synchronize: true,
